@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account – FinTrack</title>
+  <link rel="icon" type="image/png" href="images/fintrack-logo.png" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="ft-auth-wrapper">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-9 col-xl-8">
+          <div class="mb-3">
+            <a href="index.html" class="ft-brand">
+              <img src="images/fintrack-logo.png" alt="FinTrack logo" class="ft-brand-logo" />
+              <span>FinTrack</span>
+            </a>
+          </div>
+          <div class="ft-auth-card row g-0">
+            <div class="col-md-5 ft-auth-side p-4 p-lg-5 d-flex flex-column justify-content-between">
+              <div>
+                <h3 class="fw-bold mb-3">Start tracking smarter.</h3>
+                <p class="text-white-50 small mb-4">
+                  Build better financial habits with clear monthly budgets, savings goals, and category insights.
+                </p>
+                <ul class="list-unstyled small d-flex flex-column gap-3 mb-0">
+                  <li><i class="bi bi-check-circle-fill text-success me-2"></i>Track unlimited income &amp; expenses</li>
+                  <li><i class="bi bi-check-circle-fill text-success me-2"></i>Monthly budget limit warnings</li>
+                  <li><i class="bi bi-check-circle-fill text-success me-2"></i>Visual savings goal progress</li>
+                  <li><i class="bi bi-check-circle-fill text-success me-2"></i>Export CSV &amp; printable reports</li>
+                </ul>
+              </div>
+              <div class="small text-white-50 pt-4">Free to use • Built with Node &amp; MongoDB</div>
+            </div>
+
+            <div class="col-md-7 p-4 p-lg-5">
+              <h4 class="fw-bold mb-1">Create your account</h4>
+              <p class="text-muted small mb-4">Set up your personal FinTrack workspace in seconds.</p>
+
+              <div id="authAlert" class="alert alert-danger py-2 small d-none" role="alert"></div>
+
+              <form id="registerForm" novalidate>
+                <div class="mb-3">
+                  <label for="name" class="form-label small fw-semibold">Full Name</label>
+                  <input type="text" class="form-control" id="name" placeholder="Karthik Rajan" required />
+                </div>
+                <div class="mb-3">
+                  <label for="email" class="form-label small fw-semibold">Email Address</label>
+                  <input type="email" class="form-control" id="email" placeholder="you@example.com" required />
+                </div>
+                <div class="row g-3 mb-4">
+                  <div class="col-sm-7">
+                    <label for="password" class="form-label small fw-semibold">Password (min 6 chars)</label>
+                    <input type="password" class="form-control" id="password" placeholder="Create password" minlength="6" required />
+                  </div>
+                  <div class="col-sm-5">
+                    <label for="currency" class="form-label small fw-semibold">Currency</label>
+                    <select id="currency" class="form-select">
+                      <option value="INR" selected>INR (₹)</option>
+                      <option value="USD">USD ($)</option>
+                      <option value="EUR">EUR (€)</option>
+                      <option value="GBP">GBP (£)</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" id="registerBtn" class="btn btn-ft-primary w-100 py-2">
+                  Create Free Account <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+              </form>
+
+              <div class="text-center small text-muted mt-4">
+                Already have an account?
+                <a href="login.html" class="fw-semibold text-success text-decoration-none">Sign in</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

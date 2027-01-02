@@ -1,0 +1,6 @@
+# FinTrack Python AI Engine uses only the Python 3 standard library by default
+# so it runs instantly with zero heavy installs locally and on Render.
+# Optional: uncomment below if you extend ai_engine/analyzer.py with scikit-learn/pandas.
+# numpy>=1.26.0
+# pandas>=2.2.0
+# scikit-learn>=1.5.0

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTrack – Personal Finance Manager</title>
+  <link rel="icon" type="image/png" href="images/fintrack-logo.png" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <!-- 1. NAVIGATION BAR -->
+  <nav id="topNav" class="navbar navbar-expand-lg sticky-top ft-navbar py-3">
+    <div class="container">
+      <a class="ft-brand" href="index.html">
+        <img src="images/fintrack-logo.png" alt="FinTrack logo" class="ft-brand-logo" />
+        <span>FinTrack</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#ai-engine">AI Engine</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+          <li class="nav-item"><a class="nav-link" href="#preview">Dashboard Preview</a></li>
+        </ul>
+        <div id="nav-auth-actions" class="d-flex align-items-center gap-2">
+          <a href="login.html" class="btn btn-ft-outline btn-sm px-3 py-2">Sign In</a>
+          <a href="register.html" class="btn btn-ft-primary btn-sm px-3 py-2">Get Started <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. HERO SECTION -->
+  <header id="home" class="ft-hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="ft-eyebrow mb-4">
+            <span class="ft-eyebrow-dot"></span>
+            Personal Finance, Simplified
+          </span>
+          <h1 class="ft-hero-title mb-3">
+            Track Every Rupee.<br />
+            <span class="text-gradient">Build Real Wealth.</span>
+          </h1>
+          <p class="ft-hero-subtitle mb-4">
+            Bring your income, daily expenses, monthly budgets, and savings goals into one crisp workspace — with real-time charts and effortless monthly reports.
+          </p>
+
+          <!-- 3. CALL-TO-ACTION (Primary) -->
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="register.html" class="btn btn-ft-primary btn-lg px-4 py-2">
+              Start Free Today <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+            <a href="#preview" class="btn btn-ft-outline btn-lg px-4 py-2">
+              <i class="bi bi-play-circle me-1"></i> Live Preview
+            </a>
+          </div>
+
+          <div class="d-flex flex-wrap gap-4 pt-2 border-top border-secondary border-opacity-10">
+            <span class="ft-trust-item"><i class="bi bi-shield-check text-success"></i> Encrypted JWT Auth</span>
+            <span class="ft-trust-item"><i class="bi bi-lightning-charge text-success"></i> Instant Analytics</span>
+            <span class="ft-trust-item"><i class="bi bi-file-earmark-arrow-down text-success"></i> CSV &amp; PDF Reports</span>
+          </div>
+        </div>
+
+        <!-- Layered Hero Visual -->
+        <div class="col-lg-6">
+          <div class="ft-hero-stage">
+            <div class="ft-hero-glow"></div>
+
+            <div class="ft-floating-chip-top d-none d-lg-flex">
+              <span class="rounded-circle bg-soft-emerald d-inline-flex align-items-center justify-content-center" style="width:26px;height:26px;">
+                <i class="bi bi-check2-circle text-success"></i>
+              </span>
+              <div>
+                <div class="fw-bold lh-1">Budget On Track</div>
+                <div class="text-muted" style="font-size:0.7rem;">₹8,101 left this month</div>
+              </div>
+            </div>
+
+            <div class="ft-hero-card">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                  <div class="text-muted small fw-medium mb-1">Total Net Balance</div>
+                  <div class="fs-2 fw-bold tabular-nums" style="letter-spacing:-0.03em;">₹1,63,001</div>
+                </div>
+                <span class="ft-kpi-delta ft-delta-up py-1 px-2">
+                  <i class="bi bi-graph-up-arrow"></i> +18.4% savings
+                </span>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-6">
+                  <div class="ft-stat-pill">
+                    <div class="text-muted small mb-1"><i class="bi bi-arrow-down-left text-success me-1"></i>Income</div>
+                    <div class="fw-bold fs-5 tabular-nums text-success">₹70,000</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="ft-stat-pill">
+                    <div class="text-muted small mb-1"><i class="bi bi-arrow-up-right text-danger me-1"></i>Expenses</div>
+                    <div class="fw-bold fs-5 tabular-nums text-danger">₹26,899</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-3" style="height: 162px;">
+                <canvas id="heroSparklineChart"></canvas>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top small">
+                <span class="text-muted fw-medium">December Budget Usage</span>
+                <span class="fw-bold tabular-nums">77% <span class="text-muted fw-normal">(₹26,899 / ₹35,000)</span></span>
+              </div>
+              <div class="progress mt-2" style="height: 8px; border-radius: 99px; background:#edf2f7;">
+                <div class="progress-bar" style="width: 77%; background: linear-gradient(90deg, #059669 0%, #10b981 100%); border-radius:99px;"></div>
+              </div>
+            </div>
+
+            <div class="ft-floating-badge">
+              <div class="rounded-3 d-flex align-items-center justify-content-center" style="width:40px;height:40px;background:rgba(16,185,129,0.18);color:#34d399;">
+                <i class="bi bi-piggy-bank fs-5"></i>
+              </div>
+              <div>
+                <div class="text-white-50" style="font-size:0.74rem;">Emergency Fund Goal</div>
+                <div class="fw-bold tabular-nums">₹82,000 <span class="text-white-50 fw-normal small">/ ₹1.5L</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HIGHLIGHTS / VALUE STRIP -->
+  <section class="ft-metrics-strip">
+    <div class="container">
+      <div class="row text-center text-md-start g-0">
+        <div class="col-6 col-md-3 ft-metric-cell">
+          <div class="ft-metric-num">10+</div>
+          <div class="text-muted small">Core Finance Modules</div>
+        </div>
+        <div class="col-6 col-md-3 ft-metric-cell">
+          <div class="ft-metric-num">6 Months</div>
+          <div class="text-muted small">Cash Flow Trend Tracking</div>
+        </div>
+        <div class="col-6 col-md-3 ft-metric-cell">
+          <div class="ft-metric-num">Python AI</div>
+          <div class="text-muted small">Predictions &amp; Anomaly Alerts</div>
+        </div>
+        <div class="col-6 col-md-3 ft-metric-cell">
+          <div class="ft-metric-num">JWT + RBAC</div>
+          <div class="text-muted small">User &amp; Admin Protection</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FEATURE HIGHLIGHTS (Bento Grid) -->
+  <section id="features" class="ft-section">
+    <div class="container">
+      <div class="row align-items-end mb-5 g-3 ft-reveal">
+        <div class="col-lg-7">
+          <span class="ft-section-label mb-3">Feature Highlights</span>
+          <h2 class="ft-section-title mb-0">Built for clarity, control, and better money habits</h2>
+        </div>
+        <div class="col-lg-5 text-lg-end">
+          <p class="text-muted mb-0">
+            Every feature works together in real time — log once, and watch your balances, budgets, and reports update instantly.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Spotlight Card 1 -->
+        <div class="col-lg-6 ft-reveal">
+          <div class="ft-feature-card ft-feature-spotlight">
+            <div class="d-flex justify-content-between align-items-start">
+              <span class="ft-icon-box bg-soft-emerald"><i class="bi bi-cash-stack"></i></span>
+              <span class="badge bg-soft-emerald rounded-pill px-3 py-1 fw-semibold small">Core</span>
+            </div>
+            <h5 class="fw-bold mb-2">Income &amp; Expense Management</h5>
+            <p class="text-muted small mb-0">
+              Record salary, freelance earnings, rent, groceries, and bills with payment methods, search, filters, and full edit/delete history.
+            </p>
+            <div class="ft-mini-bars" aria-hidden="true">
+              <div class="ft-mini-bar" style="height:42%;"></div>
+              <div class="ft-mini-bar alt" style="height:28%;"></div>
+              <div class="ft-mini-bar" style="height:68%;"></div>
+              <div class="ft-mini-bar alt" style="height:36%;"></div>
+              <div class="ft-mini-bar" style="height:82%;"></div>
+              <div class="ft-mini-bar alt" style="height:44%;"></div>
+              <div class="ft-mini-bar" style="height:96%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spotlight Card 2 -->
+        <div class="col-lg-6 ft-reveal">
+          <div class="ft-feature-card ft-feature-spotlight">
+            <div class="d-flex justify-content-between align-items-start">
+              <span class="ft-icon-box bg-soft-indigo"><i class="bi bi-pie-chart-fill"></i></span>
+              <span class="badge bg-soft-indigo rounded-pill px-3 py-1 fw-semibold small">Analytics</span>
+            </div>
+            <h5 class="fw-bold mb-2">Expense Category Analysis</h5>
+            <p class="text-muted small mb-0">
+              MongoDB aggregation pipelines group your monthly spending automatically so you always know where every rupee goes.
+            </p>
+            <div class="d-flex flex-column gap-2 mt-4">
+              <div class="d-flex justify-content-between small"><span class="fw-medium">Housing</span><span class="text-muted tabular-nums">52%</span></div>
+              <div class="progress" style="height:6px;background:#eef2f6;"><div class="progress-bar" style="width:52%;background:#0b1120;"></div></div>
+              <div class="d-flex justify-content-between small"><span class="fw-medium">Food &amp; Dining</span><span class="text-muted tabular-nums">21%</span></div>
+              <div class="progress" style="height:6px;background:#eef2f6;"><div class="progress-bar" style="width:21%;background:#059669;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Standard Cards -->
+        <div class="col-md-6 col-lg-3 ft-reveal">
+          <div class="ft-feature-card">
+            <span class="ft-icon-box bg-soft-amber"><i class="bi bi-sliders"></i></span>
+            <h6 class="fw-bold mb-2">Monthly Budgets</h6>
+            <p class="text-muted small mb-0">Set overall and category spending caps with live progress alerts before you overspend.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 ft-reveal">
+          <div class="ft-feature-card">
+            <span class="ft-icon-box bg-soft-rose"><i class="bi bi-piggy-bank"></i></span>
+            <h6 class="fw-bold mb-2">Savings Tracker</h6>
+            <p class="text-muted small mb-0">Create target-based goals like Emergency Fund or Travel and track every contribution.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 ft-reveal">
+          <div class="ft-feature-card">
+            <span class="ft-icon-box bg-soft-sky"><i class="bi bi-file-earmark-bar-graph"></i></span>
+            <h6 class="fw-bold mb-2">Monthly Reports</h6>
+            <p class="text-muted small mb-0">Generate clean monthly summaries, download CSV spreadsheets, or print PDF reports.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 ft-reveal">
+          <div class="ft-feature-card">
+            <span class="ft-icon-box bg-soft-slate"><i class="bi bi-shield-lock"></i></span>
+            <h6 class="fw-bold mb-2">Admin Dashboard</h6>
+            <p class="text-muted small mb-0">Monitor platform-wide volume, top spending categories, and manage user accounts securely.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI ENGINE SHOWCASE -->
+  <section id="ai-engine" class="ft-section pt-2">
+    <div class="container">
+      <div class="ft-ai-banner p-4 p-lg-5 ft-reveal">
+        <div class="row align-items-center g-4 mb-4">
+          <div class="col-lg-8">
+            <span class="ft-cta-pill mb-3"><i class="bi bi-stars"></i> Python AI Engine · 5 Smart Features</span>
+            <h2 class="fw-bold mb-2" style="font-size:clamp(1.7rem, 3vw, 2.3rem);letter-spacing:-0.03em;">
+              Intelligent insights built right into your dashboard
+            </h2>
+            <p class="mb-0 text-white-50">
+              Our Python analytics engine evaluates your real MongoDB history to forecast budgets, detect unusual spending spikes, and give personalized saving recommendations.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="register.html" class="btn ft-cta-btn-light px-4 py-2">
+              Try AI Insights Free <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-4">
+            <div class="p-3 rounded-4 h-100" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);">
+              <div class="fw-bold text-white mb-1"><i class="bi bi-activity text-success me-2"></i>AI Expense Analyzer</div>
+              <div class="small text-white-50">Health score (0–100), essential vs discretionary split, trend slope &amp; recurring spend detection.</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="p-3 rounded-4 h-100" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);">
+              <div class="fw-bold text-white mb-1"><i class="bi bi-graph-up-arrow text-info me-2"></i>Smart Budget Prediction</div>
+              <div class="small text-white-50">Weighted moving average + linear trend forecast for next month's overall &amp; category budgets.</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="p-3 rounded-4 h-100" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);">
+              <div class="fw-bold text-white mb-1"><i class="bi bi-chat-dots text-warning me-2"></i>AI Financial Assistant</div>
+              <div class="small text-white-50">Ask questions about your spending, budgets, or savings — optional Gemini API upgrade ready.</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-6">
+            <div class="p-3 rounded-4 h-100" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);">
+              <div class="fw-bold text-white mb-1"><i class="bi bi-exclamation-triangle text-danger me-2"></i>Unusual Spending Detection</div>
+              <div class="small text-white-50">Z-score &amp; category-multiplier anomaly detection flags unexpected large expenses automatically.</div>
+            </div>
+          </div>
+          <div class="col-md-12 col-lg-6">
+            <div class="p-3 rounded-4 h-100" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);">
+              <div class="fw-bold text-white mb-1"><i class="bi bi-lightbulb text-success me-2"></i>Smart Saving Recommendations</div>
+              <div class="small text-white-50">Actionable, prioritized saving suggestions with estimated monthly savings impact.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS (3-STEP FLOW) -->
+  <section id="how-it-works" class="ft-section ft-section-alt">
+    <div class="container">
+      <div class="text-center mx-auto mb-5 ft-reveal" style="max-width: 580px;">
+        <span class="ft-section-label mb-3">How It Works</span>
+        <h2 class="ft-section-title mb-2">Up and running in 3 simple steps</h2>
+        <p class="text-muted mb-0">No spreadsheets, no manual formulas — just clean, structured financial tracking.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4 ft-reveal">
+          <div class="ft-step-card">
+            <span class="ft-step-badge">01</span>
+            <h5 class="fw-bold mb-2">Create Your Account</h5>
+            <p class="text-muted small mb-0">Sign up securely with your preferred currency (INR, USD, EUR, GBP). Your workspace is private and JWT-protected.</p>
+          </div>
+        </div>
+        <div class="col-md-4 ft-reveal">
+          <div class="ft-step-card">
+            <span class="ft-step-badge">02</span>
+            <h5 class="fw-bold mb-2">Log Entries &amp; Limits</h5>
+            <p class="text-muted small mb-0">Add daily income or expenses, set monthly category budgets, and define savings targets in seconds.</p>
+          </div>
+        </div>
+        <div class="col-md-4 ft-reveal">
+          <div class="ft-step-card">
+            <span class="ft-step-badge">03</span>
+            <h5 class="fw-bold mb-2">Analyze &amp; Grow</h5>
+            <p class="text-muted small mb-0">Review live charts, spot overspending early, and export clean monthly reports whenever you need them.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. DASHBOARD PREVIEW -->
+  <section id="preview" class="ft-section">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4 ft-reveal">
+        <div>
+          <span class="ft-section-label mb-3">Dashboard Preview</span>
+          <h2 class="ft-section-title mb-1">Designed like a modern finance workspace</h2>
+          <p class="text-muted mb-0">Toggle between Monthly and Quarterly sample views to inspect cash flow and category breakdown.</p>
+        </div>
+        <div class="ft-segmented" role="group" aria-label="Preview view switch">
+          <button type="button" class="btn active" data-preview-mode="monthly">Monthly</button>
+          <button type="button" class="btn" data-preview-mode="quarterly">Quarterly</button>
+        </div>
+      </div>
+
+      <div class="ft-browser-frame ft-reveal">
+        <div class="ft-browser-bar">
+          <div class="d-flex align-items-center gap-2">
+            <span class="ft-window-dot" style="background:#ef4444;"></span>
+            <span class="ft-window-dot" style="background:#f59e0b;"></span>
+            <span class="ft-window-dot" style="background:#10b981;"></span>
+          </div>
+          <span class="ft-url-pill"><i class="bi bi-lock-fill text-success"></i>app.fintrack.in/dashboard</span>
+          <span class="small text-muted d-none d-sm-inline">Live Preview</span>
+        </div>
+
+        <div class="d-flex">
+          <!-- Mini App Sidebar inside preview -->
+          <div class="ft-preview-sidebar d-none d-lg-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-4 px-2">
+                <img src="images/fintrack-logo.png" alt="FinTrack" style="width:26px;height:26px;border-radius:7px;" />
+                <span class="fw-bold text-white small">FinTrack</span>
+              </div>
+              <div class="ft-preview-nav-item active"><i class="bi bi-grid-1x2"></i> Overview</div>
+              <div class="ft-preview-nav-item"><i class="bi bi-arrow-left-right"></i> Transactions</div>
+              <div class="ft-preview-nav-item"><i class="bi bi-sliders"></i> Budgets</div>
+              <div class="ft-preview-nav-item"><i class="bi bi-piggy-bank"></i> Savings</div>
+              <div class="ft-preview-nav-item"><i class="bi bi-file-earmark-bar-graph"></i> Reports</div>
+            </div>
+            <div class="p-2 rounded-3" style="background:rgba(255,255,255,0.05);">
+              <div class="text-white fw-semibold" style="font-size:0.76rem;">Savings Goal</div>
+              <div class="text-white-50 mb-2" style="font-size:0.7rem;">Laptop Upgrade · 64%</div>
+              <div class="progress" style="height:5px;background:rgba(255,255,255,0.12);">
+                <div class="progress-bar bg-success" style="width:64%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preview Workspace -->
+          <div class="p-3 p-lg-4 flex-grow-1" style="min-width:0;background:#f8fafc;">
+            <div class="row g-3 mb-4">
+              <div class="col-sm-6 col-xl-3">
+                <div class="bg-white border rounded-4 p-3 h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted small">Net Balance</span>
+                    <span class="ft-kpi-delta ft-delta-up">+12.4%</span>
+                  </div>
+                  <div id="previewKpiBalance" class="fs-4 fw-bold tabular-nums">₹1,63,001</div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="bg-white border rounded-4 p-3 h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted small">Income</span>
+                    <span class="ft-kpi-delta ft-delta-up">+20.7%</span>
+                  </div>
+                  <div id="previewKpiIncome" class="fs-4 fw-bold tabular-nums text-success">₹70,000</div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="bg-white border rounded-4 p-3 h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted small">Expenses</span>
+                    <span class="ft-kpi-delta ft-delta-down">-14.6%</span>
+                  </div>
+                  <div id="previewKpiExpense" class="fs-4 fw-bold tabular-nums text-danger">₹26,899</div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="bg-white border rounded-4 p-3 h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted small">Savings Rate</span>
+                    <span class="ft-kpi-delta ft-delta-up">Target 35%</span>
+                  </div>
+                  <div id="previewKpiSavings" class="fs-4 fw-bold tabular-nums text-primary">61.6%</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-lg-8">
+                <div class="bg-white border rounded-4 p-3 h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-bold small">Income vs Expense Trend</span>
+                    <span id="previewPeriodBadge" class="badge bg-light text-muted border fw-normal">Last 6 Months</span>
+                  </div>
+                  <div style="height: 245px;">
+                    <canvas id="previewTrendChart"></canvas>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div class="bg-white border rounded-4 p-3 h-100">
+                  <div class="fw-bold small mb-2">Spending by Category</div>
+                  <div style="height: 245px;">
+                    <canvas id="previewCategoryChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white border rounded-4 overflow-hidden">
+              <div class="px-3 py-2 border-bottom d-flex justify-content-between align-items-center">
+                <span class="fw-bold small">Recent Transactions</span>
+                <span class="text-muted" style="font-size:0.75rem;">Sample Data</span>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 small">
+                  <tbody>
+                    <tr>
+                      <td style="width:48px;"><span class="ft-tx-icon bg-soft-emerald"><i class="bi bi-briefcase"></i></span></td>
+                      <td>
+                        <div class="fw-semibold">Monthly Salary</div>
+                        <div class="text-muted" style="font-size:0.74rem;">Salary · Bank Transfer</div>
+                      </td>
+                      <td class="text-end fw-bold text-success tabular-nums">+₹58,000</td>
+                    </tr>
+                    <tr>
+                      <td><span class="ft-tx-icon bg-soft-slate"><i class="bi bi-house-door"></i></span></td>
+                      <td>
+                        <div class="fw-semibold">Apartment Rent</div>
+                        <div class="text-muted" style="font-size:0.74rem;">Housing · Bank Transfer</div>
+                      </td>
+                      <td class="text-end fw-bold text-danger tabular-nums">-₹14,000</td>
+                    </tr>
+                    <tr>
+                      <td><span class="ft-tx-icon bg-soft-amber"><i class="bi bi-basket2"></i></span></td>
+                      <td>
+                        <div class="fw-semibold">Supermarket Groceries</div>
+                        <div class="text-muted" style="font-size:0.74rem;">Food &amp; Dining · UPI</div>
+                      </td>
+                      <td class="text-end fw-bold text-danger tabular-nums">-₹4,200</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CALL-TO-ACTION (Executive Spotlight Band) -->
+  <section id="cta" class="ft-cta-section">
+    <div class="container">
+      <div class="ft-cta-band text-center ft-reveal">
+        <span class="ft-cta-pill mb-3">
+          <i class="bi bi-stars"></i> Free Forever for Personal Tracking
+        </span>
+        <h2 class="fw-bold mb-3 mx-auto" style="max-width:680px;font-size:clamp(1.85rem, 3.4vw, 2.75rem);letter-spacing:-0.03em;line-height:1.14;">
+          Take complete control of your monthly budget today.
+        </h2>
+        <p class="mx-auto mb-4" style="max-width:540px;color:#cbd5e1;font-size:1.02rem;">
+          Join FinTrack to track income, plan smart budgets, monitor savings goals, and turn raw transactions into clear financial insight.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
+          <a href="register.html" class="btn ft-cta-btn-light">
+            Create Free Account <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+          <a href="login.html" class="btn ft-cta-btn-ghost">
+            Sign In to Dashboard
+          </a>
+        </div>
+        <div class="d-flex flex-wrap justify-content-center gap-4 small" style="color:#94a3b8;">
+          <span><i class="bi bi-check2-circle text-success me-1"></i>No credit card required</span>
+          <span><i class="bi bi-check2-circle text-success me-1"></i>Set up in under 60 seconds</span>
+          <span><i class="bi bi-check2-circle text-success me-1"></i>Export reports anytime</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER -->
+  <footer class="ft-footer">
+    <div class="container">
+      <div class="row g-5 pb-5 border-bottom border-secondary border-opacity-25">
+        <div class="col-lg-4">
+          <a class="ft-brand text-white mb-3" href="index.html">
+            <img src="images/fintrack-logo.png" alt="FinTrack logo" class="ft-brand-logo" />
+            <span>FinTrack</span>
+          </a>
+          <p class="small mb-3" style="max-width: 320px; line-height: 1.65;">
+            A modern personal finance manager built to simplify budgeting, expense tracking, savings goals, and monthly reporting.
+          </p>
+          <div id="dbStatusBadge">
+            <span class="ft-status-pill">
+              <span class="rounded-circle bg-success d-inline-block" style="width:7px;height:7px;"></span>
+              System Operational
+            </span>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2 offset-lg-1">
+          <div class="ft-footer-heading">Product</div>
+          <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+            <li><a href="#home">Overview</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#preview">Dashboard Preview</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="ft-footer-heading">Account</div>
+          <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="register.html">Create Account</a></li>
+            <li><a href="dashboard.html">User Dashboard</a></li>
+            <li><a href="admin.html">Admin Console</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+          <div class="ft-footer-heading">Security &amp; Contact</div>
+          <ul class="list-unstyled d-flex flex-column gap-2 small mb-3">
+            <li><i class="bi bi-shield-check text-success me-2"></i>JWT &amp; bcrypt Password Security</li>
+            <li><i class="bi bi-database-check text-success me-2"></i>MongoDB Data Persistence</li>
+            <li><a href="mailto:support@fintrack.app"><i class="bi bi-envelope me-2"></i>support@fintrack.app</a></li>
+          </ul>
+          <div class="d-flex gap-2">
+            <a href="#" class="ft-social-link" aria-label="GitHub"><i class="bi bi-github"></i></a>
+            <a href="#" class="ft-social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="mailto:support@fintrack.app" class="ft-social-link" aria-label="Email"><i class="bi bi-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-4 small">
+        <span>&copy; 2026 FinTrack. All rights reserved.</span>
+        <div class="d-flex flex-wrap gap-3 text-secondary">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <span class="text-white-50">·</span>
+          <span style="color:#64748b;">Powered by Node.js, Express &amp; MongoDB</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

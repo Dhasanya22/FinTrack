@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – FinTrack</title>
+  <link rel="icon" type="image/png" href="images/fintrack-logo.png" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="ft-app-layout">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="ft-sidebar">
+      <a href="index.html" class="ft-brand mb-4 px-2">
+        <img src="images/fintrack-logo.png" alt="FinTrack logo" class="ft-brand-logo" />
+        <span>FinTrack</span>
+      </a>
+
+      <nav class="d-flex flex-column flex-grow-1">
+        <button class="ft-sidebar-link active" data-section="overview">
+          <i class="bi bi-grid-1x2"></i> Overview
+        </button>
+        <button class="ft-sidebar-link" data-section="transactions">
+          <i class="bi bi-arrow-left-right"></i> Transactions
+        </button>
+        <button class="ft-sidebar-link" data-section="budgets">
+          <i class="bi bi-sliders"></i> Monthly Budgets
+        </button>
+        <button class="ft-sidebar-link" data-section="savings">
+          <i class="bi bi-piggy-bank"></i> Savings Tracker
+        </button>
+        <button class="ft-sidebar-link" data-section="reports">
+          <i class="bi bi-file-earmark-bar-graph"></i> Monthly Reports
+        </button>
+        <button class="ft-sidebar-link" data-section="ai">
+          <i class="bi bi-stars"></i> AI Insights <span class="ft-ai-pill">AI</span>
+        </button>
+        <a id="adminNavLink" href="admin.html" class="ft-sidebar-link d-none mt-2 border-top border-secondary border-opacity-25 pt-3">
+          <i class="bi bi-shield-check"></i> Admin Dashboard
+        </a>
+      </nav>
+
+      <div class="border-top border-secondary border-opacity-25 pt-3 px-2">
+        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+          <div class="text-truncate">
+            <div id="sidebarUserName" class="text-white fw-semibold small text-truncate">User</div>
+            <div id="sidebarUserEmail" class="text-white-50" style="font-size:0.75rem;">user@fintrack.app</div>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn btn-outline-light btn-sm w-100">
+          <i class="bi bi-box-arrow-right me-1"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="ft-main">
+      <!-- Topbar -->
+      <header class="ft-topbar d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <button id="sidebarToggle" class="btn btn-ft-outline btn-sm d-lg-none" aria-label="Toggle Menu">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <div>
+            <h5 id="sectionHeading" class="fw-bold mb-0">Financial Overview</h5>
+            <div class="text-muted small">Track income, expenses, budgets &amp; savings</div>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <input type="month" id="monthPicker" class="form-control form-control-sm" style="width: 155px;" />
+          <button class="btn btn-ft-primary btn-sm px-3" data-bs-toggle="modal" data-bs-target="#txModal" id="openAddTxBtn">
+            <i class="bi bi-plus-lg me-1"></i> Add Entry
+          </button>
+        </div>
+      </header>
+
+      <main class="p-3 p-lg-4 flex-grow-1">
+        <!-- OVERVIEW SECTION -->
+        <section id="sec-overview" class="app-section">
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-xl-3">
+              <div class="ft-card p-3">
+                <div class="text-muted small mb-1"><i class="bi bi-wallet2 me-1 text-dark"></i>Total Balance</div>
+                <div id="kpiBalance" class="ft-kpi-value tabular-nums">₹0</div>
+                <div class="text-muted small mt-1">All-time net cash</div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="ft-card p-3">
+                <div class="text-muted small mb-1"><i class="bi bi-arrow-down-left me-1 text-success"></i>Monthly Income</div>
+                <div id="kpiIncome" class="ft-kpi-value tabular-nums text-success">₹0</div>
+                <div class="text-muted small mt-1">Selected month</div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="ft-card p-3">
+                <div class="text-muted small mb-1"><i class="bi bi-arrow-up-right me-1 text-danger"></i>Monthly Expenses</div>
+                <div id="kpiExpense" class="ft-kpi-value tabular-nums text-danger">₹0</div>
+                <div id="kpiBudgetNote" class="text-muted small mt-1">No overall budget set</div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="ft-card p-3">
+                <div class="text-muted small mb-1"><i class="bi bi-piggy-bank me-1 text-primary"></i>Monthly Savings</div>
+                <div id="kpiSavings" class="ft-kpi-value tabular-nums text-primary">₹0</div>
+                <div id="kpiSavingsRate" class="text-muted small mt-1">0% savings rate</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <div class="col-lg-8">
+              <div class="ft-card p-3 p-lg-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h6 class="fw-bold mb-0">6-Month Income vs Expense</h6>
+                  <span class="badge bg-light text-dark border fw-normal">Aggregated</span>
+                </div>
+                <div style="height: 270px;">
+                  <canvas id="trendChart"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="ft-card p-3 p-lg-4 h-100">
+                <h6 class="fw-bold mb-3">Expense Category Analysis</h6>
+                <div style="height: 270px;" class="position-relative">
+                  <canvas id="categoryChart"></canvas>
+                  <div id="categoryEmpty" class="text-center text-muted small position-absolute top-50 start-50 translate-middle d-none">
+                    No expenses logged for this month yet.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ft-card p-3 p-lg-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h6 class="fw-bold mb-0">Recent Transactions</h6>
+              <button class="btn btn-link btn-sm text-success text-decoration-none p-0 fw-semibold" data-jump="transactions">
+                View all <i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0 small">
+                <thead class="table-light">
+                  <tr>
+                    <th>Type</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th class="text-end">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="recentTxBody">
+                  <tr><td colspan="5" class="text-center text-muted py-4">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TRANSACTIONS SECTION -->
+        <section id="sec-transactions" class="app-section d-none">
+          <div class="ft-card p-3 p-lg-4">
+            <div class="row g-2 mb-3 align-items-center">
+              <div class="col-md-4">
+                <input type="search" id="txSearch" class="form-control form-control-sm" placeholder="Search title, category, or notes..." />
+              </div>
+              <div class="col-6 col-md-3">
+                <select id="txTypeFilter" class="form-select form-select-sm">
+                  <option value="">All Types</option>
+                  <option value="income">Income Only</option>
+                  <option value="expense">Expense Only</option>
+                </select>
+              </div>
+              <div class="col-6 col-md-3">
+                <select id="txCategoryFilter" class="form-select form-select-sm">
+                  <option value="All">All Categories</option>
+                  <option>Salary</option>
+                  <option>Freelance</option>
+                  <option>Bonus</option>
+                  <option>Housing</option>
+                  <option>Food &amp; Dining</option>
+                  <option>Transport</option>
+                  <option>Utilities</option>
+                  <option>Entertainment</option>
+                  <option>Education</option>
+                  <option>Healthcare</option>
+                  <option>Shopping</option>
+                  <option>Travel</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="col-md-2 text-md-end">
+                <button id="applyTxFilterBtn" class="btn btn-ft-outline btn-sm w-100">Filter</button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0 small">
+                <thead class="table-light">
+                  <tr>
+                    <th>Date</th>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th>Category</th>
+                    <th>Method</th>
+                    <th class="text-end">Amount</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="txTableBody">
+                  <tr><td colspan="7" class="text-center text-muted py-4">No transactions found.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- BUDGETS SECTION -->
+        <section id="sec-budgets" class="app-section d-none">
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="ft-card p-4">
+                <h6 class="fw-bold mb-3">Set Monthly Budget</h6>
+                <form id="budgetForm">
+                  <div class="mb-3">
+                    <label class="form-label small fw-semibold">Category</label>
+                    <select id="budgetCategory" class="form-select form-select-sm">
+                      <option value="Overall">Overall Monthly Budget</option>
+                      <option>Housing</option>
+                      <option>Food &amp; Dining</option>
+                      <option>Transport</option>
+                      <option>Utilities</option>
+                      <option>Entertainment</option>
+                      <option>Education</option>
+                      <option>Healthcare</option>
+                      <option>Shopping</option>
+                      <option>Travel</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label small fw-semibold">Spending Limit</label>
+                    <input type="number" id="budgetLimit" class="form-control form-control-sm" min="1" placeholder="e.g. 35000" required />
+                  </div>
+                  <button type="submit" class="btn btn-ft-primary btn-sm w-100">Save Budget</button>
+                </form>
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div class="ft-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h6 class="fw-bold mb-0">Budget Progress</h6>
+                  <span id="budgetMonthLabel" class="badge bg-light text-dark border"></span>
+                </div>
+                <div id="budgetsList" class="d-flex flex-column gap-3">
+                  <div class="text-muted small">Loading budgets...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SAVINGS SECTION -->
+        <section id="sec-savings" class="app-section d-none">
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="ft-card p-4">
+                <h6 class="fw-bold mb-3">Create Savings Goal</h6>
+                <form id="goalForm">
+                  <div class="mb-3">
+                    <label class="form-label small fw-semibold">Goal Title</label>
+                    <input type="text" id="goalTitle" class="form-control form-control-sm" placeholder="Emergency Fund" required />
+                  </div>
+                  <div class="row g-2 mb-3">
+                    <div class="col-6">
+                      <label class="form-label small fw-semibold">Target Amount</label>
+                      <input type="number" id="goalTarget" class="form-control form-control-sm" min="1" placeholder="100000" required />
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label small fw-semibold">Already Saved</label>
+                      <input type="number" id="goalCurrent" class="form-control form-control-sm" min="0" value="0" />
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label small fw-semibold">Target Date (optional)</label>
+                    <input type="date" id="goalDate" class="form-control form-control-sm" />
+                  </div>
+                  <button type="submit" class="btn btn-ft-primary btn-sm w-100">Add Goal</button>
+                </form>
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div id="goalsGrid" class="row g-3">
+                <div class="col-12 text-muted small">Loading savings goals...</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- REPORTS SECTION -->
+        <section id="sec-reports" class="app-section d-none">
+          <div class="ft-card p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+              <div>
+                <h5 class="fw-bold mb-1">Monthly Financial Report</h5>
+                <div id="reportMonthSubtitle" class="text-muted small">Summary for selected month</div>
+              </div>
+              <div class="d-flex gap-2 no-print">
+                <button id="exportCsvBtn" class="btn btn-ft-outline btn-sm">
+                  <i class="bi bi-download me-1"></i> Export CSV
+                </button>
+                <button onclick="window.print()" class="btn btn-ft-primary btn-sm">
+                  <i class="bi bi-printer me-1"></i> Print Report
+                </button>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <div class="ft-stat-pill">
+                  <div class="text-muted small">Total Income</div>
+                  <div id="repIncome" class="fs-4 fw-bold text-success tabular-nums">₹0</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="ft-stat-pill">
+                  <div class="text-muted small">Total Expenses</div>
+                  <div id="repExpense" class="fs-4 fw-bold text-danger tabular-nums">₹0</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="ft-stat-pill">
+                  <div class="text-muted small">Net Savings</div>
+                  <div id="repSavings" class="fs-4 fw-bold text-primary tabular-nums">₹0</div>
+                </div>
+              </div>
+            </div>
+
+            <h6 class="fw-bold mb-2">Expense Breakdown by Category</h6>
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle small mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Category</th>
+                    <th class="text-center">Transactions</th>
+                    <th class="text-end">Total Spent</th>
+                    <th class="text-end">Share</th>
+                  </tr>
+                </thead>
+                <tbody id="reportCategoryBody">
+                  <tr><td colspan="4" class="text-center text-muted py-3">No expense data.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- AI INSIGHTS & ASSISTANT SECTION -->
+        <section id="sec-ai" class="app-section d-none">
+          <div class="ft-ai-banner mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3">
+              <div id="aiHealthRing" class="ft-score-ring" style="--score: 0;">
+                <span id="aiHealthScore">--</span>
+              </div>
+              <div>
+                <div class="small text-white-50 fw-medium mb-1">
+                  <i class="bi bi-cpu me-1"></i>AI Expense Analyzer · <span id="aiEngineBadge">Python Engine</span>
+                </div>
+                <h5 id="aiHealthLabel" class="fw-bold mb-1">Analyzing your finances...</h5>
+                <div id="aiTrendSummary" class="small text-white-50">Loading spending pattern &amp; trend slope</div>
+              </div>
+            </div>
+            <button id="refreshAiBtn" class="btn btn-light btn-sm fw-semibold px-3">
+              <i class="bi bi-arrow-clockwise me-1"></i> Re-analyze
+            </button>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <!-- 1. AI Expense Analyzer Split & Recurring -->
+            <div class="col-lg-6">
+              <div class="ft-card p-4 h-100">
+                <h6 class="fw-bold mb-3"><i class="bi bi-activity text-success me-2"></i>Spending Pattern Breakdown</h6>
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="fw-semibold">Essential Needs</span>
+                  <span id="aiEssentialText" class="tabular-nums text-muted">₹0 (0%)</span>
+                </div>
+                <div class="progress mb-3" style="height: 8px;">
+                  <div id="aiEssentialBar" class="progress-bar bg-success" style="width: 0%;"></div>
+                </div>
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="fw-semibold">Discretionary Wants</span>
+                  <span id="aiDiscretionaryText" class="tabular-nums text-muted">₹0 (0%)</span>
+                </div>
+                <div class="progress mb-4" style="height: 8px;">
+                  <div id="aiDiscretionaryBar" class="progress-bar bg-primary" style="width: 0%;"></div>
+                </div>
+
+                <div class="fw-semibold small mb-2">Detected Recurring Expenses</div>
+                <div id="aiRecurringList" class="d-flex flex-column gap-2 small text-muted">
+                  <div>Scanning transaction titles across months...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Smart Budget Prediction -->
+            <div class="col-lg-6">
+              <div class="ft-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div>
+                    <h6 class="fw-bold mb-0"><i class="bi bi-graph-up-arrow text-primary me-2"></i>Smart Budget Prediction</h6>
+                    <div id="aiPredMethod" class="text-muted" style="font-size:0.75rem;">Weighted Moving Average + Trend</div>
+                  </div>
+                  <span id="aiPredConfidence" class="badge bg-soft-indigo rounded-pill">Medium</span>
+                </div>
+
+                <div class="ft-stat-pill d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <div>
+                    <div class="text-muted small">Suggested Overall Budget (Next Month)</div>
+                    <div id="aiPredictedBudget" class="fs-4 fw-bold tabular-nums">₹0</div>
+                  </div>
+                  <button id="applyPredictedBudgetBtn" class="btn btn-ft-primary btn-sm px-3 d-none">
+                    Apply Budget
+                  </button>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle small mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Category</th>
+                        <th class="text-end">Avg/Mo</th>
+                        <th class="text-end">Predicted</th>
+                      </tr>
+                    </thead>
+                    <tbody id="aiPredCategoryBody">
+                      <tr><td colspan="3" class="text-center text-muted py-3">Not enough history yet.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <!-- 3. Unusual Spending Detection -->
+            <div class="col-lg-6">
+              <div class="ft-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h6 class="fw-bold mb-0"><i class="bi bi-exclamation-triangle text-danger me-2"></i>Unusual Spending Alerts</h6>
+                  <span id="aiAnomalyCount" class="badge bg-light text-dark border">0 flagged</span>
+                </div>
+                <div id="aiAnomaliesList" class="d-flex flex-column gap-2 small">
+                  <div class="text-muted">Running anomaly detection...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Smart Saving Recommendations -->
+            <div class="col-lg-6">
+              <div class="ft-card p-4 h-100">
+                <h6 class="fw-bold mb-3"><i class="bi bi-lightbulb text-warning me-2"></i>Smart Saving Recommendations</h6>
+                <div id="aiRecommendationsList" class="d-flex flex-column gap-2 small">
+                  <div class="text-muted">Generating personalized saving tips...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. AI Financial Assistant -->
+          <div class="ft-card p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <h6 class="fw-bold mb-0"><i class="bi bi-chat-dots text-success me-2"></i>AI Financial Assistant</h6>
+                <div class="text-muted small">Ask questions about your real spending, budgets, anomalies, or savings</div>
+              </div>
+              <span id="aiChatSource" class="badge bg-soft-emerald rounded-pill">Data-Grounded AI</span>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <button type="button" class="ft-prompt-chip" data-ai-q="Where did I spend the most?">Where did I spend most?</button>
+              <button type="button" class="ft-prompt-chip" data-ai-q="Predict my budget for next month">Predict next month budget</button>
+              <button type="button" class="ft-prompt-chip" data-ai-q="Show unusual expenses">Check unusual expenses</button>
+              <button type="button" class="ft-prompt-chip" data-ai-q="Give me saving tips">Saving recommendations</button>
+              <button type="button" class="ft-prompt-chip" data-ai-q="What is my financial health score?">Health score summary</button>
+            </div>
+
+            <div id="aiChatWindow" class="ft-chat-window mb-3">
+              <div class="ft-chat-msg ft-chat-ai">
+                Hi! I'm your <strong>FinTrack AI Assistant</strong>. Ask me anything about your income, spending trends, predicted budget, unusual expenses, or how to save more this month.
+              </div>
+            </div>
+
+            <form id="aiChatForm" class="d-flex gap-2">
+              <input type="text" id="aiChatInput" class="form-control" placeholder="Ask e.g. How much did I spend on Food & Dining this month?" required />
+              <button type="submit" id="aiChatSendBtn" class="btn btn-ft-primary px-4 text-nowrap">
+                <i class="bi bi-send me-1"></i> Ask AI
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Transaction Modal -->
+  <div class="modal fade" id="txModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header border-bottom-0 pb-0">
+          <h5 id="txModalTitle" class="modal-title fw-bold">Add Transaction</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="txForm">
+          <div class="modal-body">
+            <input type="hidden" id="txId" />
+            <div class="btn-group w-100 mb-3" role="group">
+              <input type="radio" class="btn-check" name="txType" id="txTypeExpense" value="expense" checked />
+              <label class="btn btn-outline-danger" for="txTypeExpense"><i class="bi bi-arrow-up-right me-1"></i>Expense</label>
+              <input type="radio" class="btn-check" name="txType" id="txTypeIncome" value="income" />
+              <label class="btn btn-outline-success" for="txTypeIncome"><i class="bi bi-arrow-down-left me-1"></i>Income</label>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Title</label>
+              <input type="text" id="txTitle" class="form-control" placeholder="e.g. Monthly Salary or Groceries" required />
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label small fw-semibold">Amount</label>
+                <input type="number" step="0.01" min="0.01" id="txAmount" class="form-control" placeholder="0" required />
+              </div>
+              <div class="col-6">
+                <label class="form-label small fw-semibold">Date</label>
+                <input type="date" id="txDate" class="form-control" required />
+              </div>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label small fw-semibold">Category</label>
+                <select id="txCategory" class="form-select"></select>
+              </div>
+              <div class="col-6">
+                <label class="form-label small fw-semibold">Payment Method</label>
+                <select id="txMethod" class="form-select">
+                  <option>UPI</option>
+                  <option>Card</option>
+                  <option>Bank Transfer</option>
+                  <option>Cash</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="form-label small fw-semibold">Notes (optional)</label>
+              <input type="text" id="txNotes" class="form-control" placeholder="Short note..." />
+            </div>
+          </div>
+          <div class="modal-footer border-top-0 pt-0">
+            <button type="button" class="btn btn-ft-outline btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-ft-primary btn-sm px-4">Save Transaction</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Savings Contribution Modal -->
+  <div class="modal fade" id="contributeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header border-bottom-0 pb-0">
+          <h6 class="modal-title fw-bold">Add Contribution</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="contributeForm">
+          <div class="modal-body">
+            <input type="hidden" id="contribGoalId" />
+            <div id="contribGoalName" class="small text-muted mb-2"></div>
+            <input type="number" id="contribAmount" class="form-control" min="1" placeholder="Amount to add" required />
+          </div>
+          <div class="modal-footer border-top-0 pt-0">
+            <button type="submit" class="btn btn-ft-primary btn-sm w-100">Add to Savings</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

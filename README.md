@@ -1,73 +1,59 @@
-# FinTrack – Personal Finance Manager
+# FinTrack – AI-Powered Personal Finance Manager
 
-A full-stack personal finance web application where users can manage **income, expenses, monthly budgets, savings goals, transaction history, category analysis, and monthly reports** from one platform — plus an **Admin Dashboard**.
+A full-stack personal finance web application with an integrated **Python AI Engine** for expense analysis, budget prediction, anomaly detection, personalized saving tips, and an AI Financial Assistant.
 
-## Tech Stack
-- **Frontend:** HTML5, CSS3, Bootstrap 5, Vanilla JavaScript, Chart.js
-- **Backend:** Node.js + Express.js (REST API)
-- **Database:** MongoDB (Mongoose ODM)
-- **Authentication:** JWT + bcryptjs (Role-based: `user` / `admin`)
-
-## Folder Structure
+## Architecture
 ```text
-FinTrack/
-├── server/
-│   ├── server.js               # Express entry point & static file server
-│   ├── seed.js                 # Sample demo users, transactions, budgets & goals
-│   ├── config/db.js            # MongoDB connection helper
-│   ├── middleware/auth.js      # JWT verification & admin role guard
-│   ├── models/                 # Mongoose schemas (User, Transaction, Budget, SavingsGoal)
-│   └── routes/                 # REST API routes (auth, transactions, budgets, savings, admin)
-└── public/
-    ├── index.html              # Home page (Navbar, Hero, CTA, Features, Preview, Footer)
-    ├── login.html              # Login page
-    ├── register.html           # Registration page
-    ├── dashboard.html          # User Financial Dashboard
-    ├── admin.html              # Admin Dashboard
-    ├── css/style.css           # Custom Finance SaaS styling
-    └── js/                     # api.js, home.js, auth.js, dashboard.js, admin.js
+Frontend (HTML5 · CSS3 · Bootstrap 5 · JS · Chart.js)
+        │  REST API + JWT Auth
+        ▼
+Backend (Node.js · Express.js)  ──►  MongoDB Atlas (Users, Transactions, Budgets, SavingsGoals)
+        │
+        ▼
+AI Engine (ai_engine/analyzer.py — Python 3 ML / Statistical Engine + optional Gemini API)
 ```
 
+## Features
+### Core Full-Stack Features
+- User Registration & Login (JWT + bcrypt)
+- Income & Expense Management (full CRUD)
+- Monthly Budget Planning (overall & category limits)
+- Savings Goal Tracker & contributions
+- Transaction History (search, filter by type/category/month)
+- Interactive Financial Dashboard (Chart.js)
+- Monthly Reports (CSV export & printable summary)
+- Admin Dashboard (platform stats & user management)
+
+### AI-Powered Features (`ai_engine/analyzer.py` + `/api/ai/*`)
+1. **AI Expense Analyzer** – Financial Health Score (0–100), trend slope (linear regression), essential vs discretionary breakdown & recurring expense detection
+2. **Smart Budget Prediction** – Weighted Moving Average + trend adjustment for overall and category budgets (with 1-click **Apply Budget**)
+3. **AI Financial Assistant** – Grounded Q&A chat over your real MongoDB data (uses Python AI Engine by default; optionally upgrades to **Google Gemini API** when `GEMINI_API_KEY` is set)
+4. **Unusual Spending Detection** – Z-score & category-multiplier anomaly detection
+5. **Smart Saving Recommendations** – Prioritized personalized tips with monthly savings estimates
+
+## Tech Stack
+| Component | Technology |
+|-----------|------------|
+| Frontend | HTML5, CSS3, JavaScript, Bootstrap 5, Chart.js |
+| Backend | Node.js, Express.js (REST API) |
+| Database | MongoDB (Mongoose ODM) |
+| AI Integration | Python 3 (`ai_engine/analyzer.py`) + optional Gemini API |
+| Authentication | JWT + bcryptjs |
+| Deployment | Render + MongoDB Atlas |
+
 ## Quick Start
+```bash
+npm install
+# Configure MONGODB_URI and JWT_SECRET in .env
+npm run seed    # Optional: load demo user & admin data
+npm start       # Open http://localhost:5000
+```
 
-1. **Install dependencies**
-   ```bash
-   npm install
-   ```
+Test the Python AI Engine standalone:
+```bash
+python ai_engine/analyzer.py --demo
+```
 
-2. **Configure MongoDB**
-   Update `.env` with either:
-   - Local MongoDB: `MONGODB_URI=mongodb://127.0.0.1:27017/fintrack`
-   - MongoDB Atlas: `MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/fintrack`
-
-3. **Seed demo data (optional, once MongoDB is running)**
-   ```bash
-   npm run seed
-   ```
-   Demo accounts created by `seed.js`:
-   - **User:** `karthik@fintrack.app` / `password123`
-   - **Admin:** `admin@fintrack.app` / `password123`
-
-4. **Start the server**
-   ```bash
-   npm start
-   ```
-   Then open **http://localhost:5000** in your browser.
-
-> Note: Even before MongoDB is connected, the server starts cleanly so you can view the Home page and interactive Dashboard Preview. Connect MongoDB to unlock Login, Registration, CRUD, and Admin API features.
-
-## Main REST API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/api/health` | Check API & MongoDB connection status |
-| `POST` | `/api/auth/register` | Register a new user account |
-| `POST` | `/api/auth/login` | Log in and receive a JWT token |
-| `GET` | `/api/auth/me` | Fetch current logged-in user |
-| `GET` | `/api/transactions/summary?month=YYYY-MM` | Aggregated KPIs, 6-month trend & categories |
-| `GET` | `/api/transactions` | Filterable transaction history |
-| `POST` | `/api/transactions` | Add income or expense |
-| `PUT` | `/api/transactions/:id` | Update transaction |
-| `DELETE` | `/api/transactions/:id` | Delete transaction |
-| `GET / POST / DELETE` | `/api/budgets` | Monthly overall & category budgets |
-| `GET / POST / PATCH / DELETE` | `/api/savings` | Savings goals & contributions |
-| `GET / PATCH / DELETE` | `/api/admin/*` | Admin platform stats & user management |
+## Demo Accounts (after `npm run seed`)
+- **User:** `karthik@fintrack.app` / `password123`
+- **Admin:** `admin@fintrack.app` / `password123`
